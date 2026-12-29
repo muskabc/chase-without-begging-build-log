@@ -21,7 +21,7 @@ BUILD_LOG = "\n".join(
 
 
 def main():
-    if not BUILD_LOG.strip() or len(BUILD_LOG) > 1000:
+    if not 1 <= len(BUILD_LOG) <= 1000 or not BUILD_LOG.strip():
         raise SystemExit("stamped build log does not fit the gate")
     destination = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt")
     try:
