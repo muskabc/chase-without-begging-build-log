@@ -25,9 +25,12 @@ def output_dir():
 
 
 def main():
+    text = "\n".join(LINES)
+    if not 1 <= len(text) <= 1000 or not text.strip():
+        raise SystemExit("build log outside the 1-1000 character gate")
     target = output_dir() / "entry.txt"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text("\n".join(LINES), encoding="utf-8")
+    target.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
